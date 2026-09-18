@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INKVOID - Biblioteca Virtual Comunitária</title>
+    <!-- Tailwind CSS CDN para estilização rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Seu arquivo CSS Personalizado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+
+
+
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDhtbYVJjRDG4BCMoIVkzU0FkMrYzKnths",
+    authDomain: "inkproject-b1911.firebaseapp.com",
+    databaseURL: "https://inkproject-b1911-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "inkproject-b1911",
+    storageBucket: "inkproject-b1911.firebasestorage.app",
+    messagingSenderId: "295057970182",
+    appId: "1:295057970182:web:2e25dca5b369e0d2651f87",
+    measurementId: "G-MBJ1N20GEM"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+
+
+
+
+
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('catalog')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="book-open" class="text-white w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">INKVOID</span>
+                    <span class="text-xs block text-slate-400 font-medium tracking-wider">BIBLIOTECA VIRTUAL</span>
+                </div>
+            </div>
+
+            <!-- Pesquisa Desktop -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+                <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+                <input type="text" id="searchInput" placeholder="Buscar por título, autor ou gênero..." class="w-full bg-slate-800/80 border border-slate-700/60 rounded-full py-2 pl-10 pr-4 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+            </div>
+
+            <!-- Navegação -->
+            <nav class="hidden sm:flex items-center space-x-1">
+                <button onclick="switchTab('catalog')" id="nav-catalog" class="nav-btn active flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-all text-indigo-400 bg-slate-800/50">
+                    <i data-lucide="library" class="w-4 h-4"></i>
+                    <span>Acervo</span>
+                </button>
+                <button onclick="switchTab('favorites')" id="nav-favorites" class="nav-btn flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/30">
+                    <i data-lucide="bookmark" class="w-4 h-4"></i>
+                    <span>Favoritos</span>
+                    <span id="favCount" class="bg-indigo-500/20 text-indigo-400 text-xs px-2 py-0.5 rounded-full border border-indigo-500/30">0</span>
+                </button>
+                <button onclick="openModal('addModal')" class="ml-2 flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/20 active:scale-95">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Adicionar Obras</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Barra de Busca Mobile -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative">
+                <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+                <input type="text" id="searchInputMobile" placeholder="Buscar por título, autor ou gênero..." class="w-full bg-slate-800/80 border border-slate-700/60 rounded-full py-2 pl-10 pr-4 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500">
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Banner Promocional -->
+        <section class="relative rounded-2xl bg-gradient-to-r from-indigo-900/40 via-purple-900/20 to-slate-900 border border-slate-800 p-6 sm:p-8 mb-8 overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 max-w-2xl">
+                <span class="inline-block px-3 py-1 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-full text-xs font-semibold mb-3">Comunidade Livre</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Compartilhe e Descubra Leituras Independentes</h1>
+                <p class="text-slate-400 text-sm sm:text-base mb-6">Uma biblioteca colaborativa aberta para autores independentes, estudantes e entusiastas publicarem e acessarem livros gratuitamente.</p>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="openModal('addModal')" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-medium transition-all shadow-lg shadow-indigo-600/30 flex items-center space-x-2">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span>Publicar uma Obra</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtros e Controles -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <!-- Categorias (Chips) -->
+            <div class="flex items-center space-x-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 scrollbar-none" id="categoryFilterContainer">
+                <button onclick="filterCategory('all')" class="cat-chip active-chip px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all bg-indigo-600 text-white">Todos</button>
+                <button onclick="filterCategory('Ficção')" class="cat-chip px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all bg-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800">Ficção</button>
+                <button onclick="filterCategory('Tecnologia')" class="cat-chip px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all bg-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800">Tecnologia</button>
+                <button onclick="filterCategory('Educacional')" class="cat-chip px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all bg-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800">Educacional</button>
+                <button onclick="filterCategory('Poesia')" class="cat-chip px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all bg-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800">Poesia</button>
+            </div>
+
+            <div class="text-xs text-slate-400 self-end sm:self-auto">
+                Exibindo <span id="itemCount" class="text-indigo-400 font-semibold">0</span> obras
+            </div>
+        </div>
+
+        <!-- Grade de Livros (Sessão de Livros) -->
+        <div id="booksGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+            <!-- Cards gerados via Javascript -->
+        </div>
+
+        <!-- Mensagem quando não houver resultados -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-center">
+            <div class="w-16 h-16 rounded-full bg-slate-800/60 border border-slate-700/50 flex items-center justify-center mb-4">
+                <i data-lucide="book-x" class="w-8 h-8 text-slate-500"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-300 mb-1">Nenhuma obra encontrada</h3>
+            <p class="text-sm text-slate-500 max-w-sm mb-4">Não encontramos resultados para a sua busca ou categoria selecionada.</p>
+            <button onclick="resetFilters()" class="text-xs text-indigo-400 hover:text-indigo-300 underline font-medium">Limpar filtros e buscas</button>
+        </div>
+    </main>
+
+    <!-- Modal: Adicionar Obra -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+            <button onclick="closeModal('addModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h2 class="text-xl font-bold text-white mb-1">Cadastrar Nova Obra</h2>
+            <p class="text-xs text-slate-400 mb-6">Compartilhe um e-book, artigo ou documento com a comunidade.</p>
+
+            <form id="addBookForm" onsubmit="handleAddBook(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Título da Obra *</label>
+                    <input type="text" required id="bookTitle" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Autor(a) *</label>
+                    <input type="text" required id="bookAuthor" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Gênero / Categoria *</label>
+                        <select id="bookCategory" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500">
+                            <option value="Ficção">Ficção</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="Educacional">Educacional</option>
+                            <option value="Poesia">Poesia</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Ano</label>
+                        <input type="number" id="bookYear" placeholder="Ex: 2024" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">URL da Capa (Imagem)</label>
+                    <input type="url" id="bookCover" placeholder="https://exemplo.com/capa.jpg" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Sinopse / Descrição *</label>
+                    <textarea required id="bookDescription" rows="3" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Link para Leitura/Download (PDF, Drive...)</label>
+                    <input type="url" id="bookLink" placeholder="https://..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-indigo-600/20 mt-2">Salvar e Publicar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navegação Inferior Mobile -->
+    <div class="sm:hidden fixed bottom-0 left-0 right-0 bg-slate-900/90 backdrop-blur-md border-t border-slate-800 py-2 px-6 flex justify-around z-40">
+        <button onclick="switchTab('catalog')" id="mobile-nav-catalog" class="flex flex-col items-center text-indigo-400">
+            <i data-lucide="library" class="w-5 h-5"></i>
+            <span class="text-[10px] mt-1 font-medium">Acervo</span>
+        </button>
+        <button onclick="switchTab('favorites')" id="mobile-nav-favorites" class="flex flex-col items-center text-slate-400">
+            <i data-lucide="bookmark" class="w-5 h-5"></i>
+            <span class="text-[10px] mt-1 font-medium">Favoritos</span>
+        </button>
+        <button onclick="openModal('addModal')" class="flex flex-col items-center text-slate-400">
+            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+            <span class="text-[10px] mt-1 font-medium">Adicionar</span>
+        </button>
+    </div>
+
+    <!-- Seu arquivo JavaScript Personalizado -->
+    <script src="script.js"></script>
+</body>
+</html>
+
+
